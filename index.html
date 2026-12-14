@@ -196,17 +196,6 @@ code,.code{white-space:nowrap;font-family:var(--font);font-size:.92em;padding:1p
 .levels .munchi-svg{width:100%;max-width:120px}
 .levels figcaption{font:700 13px var(--zh);text-align:center}
 .lv-arrows{display:flex;justify-content:space-between;font:700 13px var(--zh)}
-.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.mood{display:flex;gap:10px;align-items:center;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:#FFFDF8}
-.mood .face{width:38px;height:38px;flex-shrink:0;border-radius:999px;border:2px solid var(--ink);background:var(--mustard);position:relative}
-.mood .face:before,.mood .face:after{content:"";position:absolute;top:12px;width:5px;height:7px;border-radius:9px;background:var(--ink)}
-.mood .face:before{left:10px}.mood .face:after{right:10px}
-.mood .face i{position:absolute;left:12px;width:12px;height:6px;border:2.5px solid var(--ink);border-top:0;border-radius:0 0 12px 12px;top:21px}
-.mood.sad .face i{border-top:2.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;top:24px}
-.mood.flat .face i{height:0;border-radius:0;border-left:0;border-right:0;top:24px}
-.mood.worry .face i{height:6px;width:8px;left:14px;border:2.5px solid var(--ink);border-radius:99px;top:21px}
-.mood b{font:900 15px var(--zh);display:block}
-.mood span{font:500 12px/1.5 var(--zh);color:var(--muted)}
 .arch{display:grid;grid-template-columns:minmax(0,1fr) 56px minmax(170px,220px);gap:0;align-items:center}
 .arch .app{padding:18px;border:2px solid var(--ink);border-radius:18px;background:#FFF3CF;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .arch .app > b{grid-column:span 2;font:900 15px var(--zh)}
@@ -342,7 +331,7 @@ footer .munchi-svg{width:70px;display:block}
   .arch .box.wide{grid-column:auto}
   .arch .link{height:30px;width:2px;margin:0 auto}
   .arch .link:before,.arch .link:after{display:none}
-  .tables,.moods{grid-template-columns:1fr}
+  .tables{grid-template-columns:1fr}
   .loop .ar{width:100%;height:24px;transform:rotate(90deg)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -534,7 +523,7 @@ footer .munchi-svg{width:70px;display:block}
     <div class="sec-head reveal">
       <span class="num">02 · SPEC</span>
       <h2>規格書</h2>
-      <p>一個循環、一把色尺、三種體型、四種心情、一套架構。</p>
+      <p>一個循環、一把色尺、三種體型、一套架構。</p>
     </div>
 
     <div class="stats">
@@ -591,11 +580,11 @@ footer .munchi-svg{width:70px;display:block}
             <div class="box"><span class="bh">畫面 · Flutter UI</span>
               <ul><li>首頁：小人、今日熱量條、Feed 按鈕</li><li>紀錄頁：月份切換、熱量折線圖、健康色日曆</li><li>詳細紀錄：由下升起的面板、左右換日</li><li>設定頁：每日目標、語言、匯出 / 清除</li><li>拍照記錄頁：相機、相簿、打字輸入</li></ul></div>
             <div class="box"><span class="bh">Rive 小人 · character.riv</span>
-              <ul><li>State Machine 1 控制所有動畫</li><li>Data Binding：<code>eat0</code>／<code>eat1</code>／<code>eat2</code> 切換體型</li><li>App 端只負責「觸發」，動畫由 Rive 播</li><li>規劃中：被砸、彩虹大便、心情</li></ul></div>
+              <ul><li>State Machine 1 控制所有動畫</li><li>Data Binding：<code>eat0</code>／<code>eat1</code>／<code>eat2</code> 切換體型</li><li>App 端只負責「觸發」，動畫由 Rive 播</li><li>規劃中：被砸、彩虹大便</li></ul></div>
             <div class="box"><span class="bh">AI 服務 · AIService</span>
               <ul><li>照片或一句文字 → 送出請求</li><li>JSON schema 強制回傳格式</li><li>解析成食物、份量、熱量、健康標籤</li><li>失敗時可重試，或直接手動填熱量</li></ul></div>
             <div class="box"><span class="bh">本地資料 · SQLite + drift</span>
-              <ul><li><code>meal_logs</code>：每一餐、時間、總熱量、健康標籤</li><li><code>meal_items</code>：食物名稱、份量、熱量</li><li><code>state</code>：體型、心情、連續天數</li></ul></div>
+              <ul><li><code>meal_logs</code>：每一餐、時間、總熱量、健康標籤</li><li><code>meal_items</code>：食物名稱、份量、熱量</li><li><code>state</code>：體型、連續天數</li></ul></div>
             <div class="box wide"><span class="bh">記一餐的資料流</span>
               <div class="flowline"><span>拍照／打字</span>→<span>AIService</span>→<span>確認頁</span>→<span>SQLite</span>→<span>計算體型</span>→<span>觸發 Rive</span></div></div>
           </div>
@@ -604,17 +593,7 @@ footer .munchi-svg{width:70px;display:block}
         </div>
       </div>
 
-      <div class="card spec s5 reveal">
-        <h3>心情：連續紀錄 <small>DUOLINGO-STYLE</small></h3>
-        <div class="moods" style="grid-template-columns:1fr">
-          <div class="mood"><div class="face"><i></i></div><div><b>開心</b><span>最近一餐有準時記</span></div></div>
-          <div class="mood flat"><div class="face"><i></i></div><div><b>普通</b><span>還沒到下一餐</span></div></div>
-          <div class="mood worry"><div class="face"><i></i></div><div><b>焦慮</b><span>用餐時段過了還沒記</span></div></div>
-          <div class="mood sad"><div class="face"><i></i></div><div><b>難過</b><span>整天沒記，連續天數歸零</span></div></div>
-        </div>
-      </div>
-
-      <div class="card spec s7 reveal">
+      <div class="card spec s12 reveal">
         <h3>AI 回傳格式 <small>STRUCTURED OUTPUT</small></h3>
 <pre class="json">{
   <span class="k">"items"</span>: [
@@ -642,7 +621,7 @@ footer .munchi-svg{width:70px;display:block}
         <h3>Claude</h3>
         <p class="role">企劃夥伴＋設計師＋工程師＋檢查員</p>
         <ul>
-          <li>評估點子：找出「催吐」畫面的風險、建議改成心情＋胖瘦</li>
+          <li>評估點子：找出「催吐」畫面的風險，提出替代做法</li>
           <li>寫規格書：流程、資料表、技術架構、時程，一路隨決策更新</li>
           <li>UI 完稿：把 Figma 草稿做成四個完整畫面與健康量表色</li>
           <li>產生 Flutter 程式、用 <code>flutter analyze</code> 檢查</li>
@@ -690,12 +669,12 @@ footer .munchi-svg{width:70px;display:block}
     <div class="sec-head reveal">
       <span class="num">04 · DESIGN</span>
       <h2>介面設計流程：草稿 → Claude 完稿</h2>
-      <p>先在 Figma 用色塊排出位置（配色只是用來區分元件），再交給 Claude 依角色風格、字體與健康量表色完成設計。目前完稿 80%：首頁、紀錄、詳細、設定已完成，只剩拍照記錄頁。拖動中間的把手比較前後。</p>
+      <p>先在 Figma 用色塊排出位置（配色只是用來區分元件），再交給 Claude 依角色風格、字體與健康量表色完成設計。完稿已全部完成：首頁、紀錄、詳細、設定，以及記一餐的各個彈出框。拖動中間的把手比較前後。</p>
     </div>
     <div class="dflow reveal" aria-label="設計流程">
       <span class="st">想法＋參考風格</span><span class="ar">→</span>
       <span class="st">Figma 草稿</span><span class="ar">→</span>
-      <span class="st on">Claude 完稿 · 80%</span><span class="ar">→</span>
+      <span class="st on">Claude 完稿</span><span class="ar">→</span>
       <span class="st">Flutter 實作</span>
     </div>
     <div class="compare-wrap reveal">
@@ -897,7 +876,7 @@ footer .munchi-svg{width:70px;display:block}
 
   /* compare slider */
   const screens={
-    home:{t:'首頁',changes:['小人加上腳下陰影與對話泡泡，畫面有角色感','熱量條改成卡片：今日 / 目標 / 剩餘一次看清','熱量條顏色跟著今天吃得健不健康變','Feed 按鈕加相機圖示與厚陰影，像遊戲按鈕','上方加「連續記錄天數」，對應 Duolingo 式心情']},
+    home:{t:'首頁',changes:['小人加上腳下陰影與對話泡泡，畫面有角色感','熱量條改成卡片：今日 / 目標 / 剩餘一次看清','熱量條顏色跟著今天吃得健不健康變','Feed 按鈕加相機圖示與厚陰影，像遊戲按鈕','上方加「連續記錄天數」，鼓勵天天記錄']},
     record:{t:'紀錄',changes:['左上角改成小房子，回首頁更直覺','月份移到最上方，同時控制圖表與日曆','折線圖的點用健康量表上色，加上目標虛線','日曆去掉表情，改成純色圓點；沒記錄是虛線空圈','不顯示上個月的日期，月份界線清楚']},
     detail:{t:'詳細',changes:['從下方升起的面板，往下滑關閉','左右兩側置中加上換日箭頭','食物卡片用健康色淡色底＋圓點','底部總熱量＋超過或低於目標多少','小人從卡片上方探頭']}
   };
@@ -942,14 +921,14 @@ footer .munchi-svg{width:70px;display:block}
   const total=(end-start)/DAY;
   const tasks=[
     ['構想、評估與規格書','2026-11-24','2026-11-26','done','var(--h2)'],
-    ['UI 設計（完稿 80%，剩拍照記錄頁）','2026-11-26','2026-11-29','doing','var(--btn)',0.8],
-    ['Rive 角色與狀態機','2026-11-26','2026-11-30','doing','var(--btn)'],
-    ['Flutter 骨架＋首頁','2026-11-26','2026-12-01','doing','var(--btn)'],
-    ['拍照／打字 → AI → 確認頁','2026-12-02','2026-12-05','todo','#fff'],
-    ['紀錄頁、詳細頁、設定頁','2026-12-05','2026-12-08','todo','#fff'],
-    ['閃漢堡、彩虹大便、心情動畫','2026-12-07','2026-12-10','todo','#fff'],
-    ['整合測試＋修 bug','2026-12-10','2026-12-12','todo','#fff'],
-    ['Demo 影片＋網頁更新','2026-12-12','2026-12-13','todo','#fff'],
+    ['UI 設計','2026-11-26','2026-11-29','done','var(--h2)'],
+    ['Rive 角色與狀態機','2026-11-26','2026-11-30','done','var(--h2)'],
+    ['Flutter 骨架＋首頁','2026-11-26','2026-12-01','done','var(--h2)'],
+    ['拍照／打字 → AI → 確認頁','2026-12-02','2026-12-05','done','var(--h2)'],
+    ['紀錄頁、詳細頁、設定頁','2026-12-05','2026-12-08','done','var(--h2)'],
+    ['閃漢堡、彩虹大便動畫','2026-12-07','2026-12-10','done','var(--h2)'],
+    ['整合測試＋修 bug','2026-12-10','2026-12-12','done','var(--h2)'],
+    ['Demo 影片＋網頁更新','2026-12-12','2026-12-13','done','var(--h2)'],
   ];
   const pos=d=>((new Date(d+'T00:00:00+08:00')-start)/DAY)/total*100;
   const gi=document.getElementById('gInner');
@@ -970,7 +949,12 @@ footer .munchi-svg{width:70px;display:block}
   const dead=new Date('2026-12-14T23:59:00+08:00');
   overlay('g-dead','12/14 截止',new Date('2026-12-14T12:00:00+08:00'));
   if(now<end) overlay('g-today','今天',now);
-  document.getElementById('dleft').textContent=Math.max(0,Math.ceil((dead-now)/DAY));
+  // 以日曆天計算：截止當天顯示「今天截止」，過了顯示「已截止」
+  const ymd=d=>new Date(d.toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})+'T00:00:00+08:00');
+  const dl=Math.round((ymd(dead)-ymd(now))/DAY);
+  const cd=document.querySelector('.countdown');
+  if(dl>0) document.getElementById('dleft').textContent=dl;
+  else cd.innerHTML=`<b style="font-family:var(--zh);font-weight:900">${dl===0?'今天截止':'已截止'}</b>`;
 
   /* stats count + reveal */
   function countUp(el){const to=+el.dataset.count; let i=0; const t=setInterval(()=>{i++; el.textContent=i; if(i>=to) clearInterval(t);},180);}

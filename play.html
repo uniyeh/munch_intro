@@ -25,7 +25,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
 .note p{margin:0 0 14px;color:var(--muted)}
 .note ul{margin:0 0 18px;padding-left:20px}
 .note li{margin-bottom:6px}
-.tag{display:inline-block;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--btn);font-size:13px;font-weight:700;margin-bottom:12px}
+.tag{display:inline-block;background:#F6B9A6!important;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--btn);font-size:13px;font-weight:700;margin-bottom:12px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:2px solid var(--ink);border-radius:999px;background:var(--card);box-shadow:0 4px 0 var(--ink);font:700 15px var(--font);color:var(--ink);cursor:pointer;text-decoration:none}
 .btn:active{transform:translateY(4px);box-shadow:none}
 @media (max-width:820px){
@@ -46,15 +46,15 @@ body{background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1
     <iframe id="app" src="app/index.html" title="Munchi 網頁試玩版" allow="camera"></iframe>
   </div>
   <section class="note">
-    <span class="tag">網頁試玩版</span>
+    <span class="tag">網頁試玩版 · 沒有接 AI 模型</span>
     <h1>Munchi</h1>
     <p>和 iPhone 版同一份程式碼，編譯成網頁。</p>
     <ul>
-      <li><b>AI 是示範資料</b>：不會真的辨識照片，會從幾道示範菜色隨機挑；熱量照算，小人照樣被砸、會變胖。</li>
+      <li><b>網頁版沒有接 AI 模型</b>：基於安全考量，API 金鑰不能放進公開的網頁（任何人都能從原始碼取得）。所以照片和打字內容都不會送去辨識，結果是從幾道示範菜色隨機挑的。熱量照算，小人照樣被砸、會變胖。</li>
       <li>可以上傳照片或用打字記錄，也可以在結果頁點時間補記前幾天的餐。</li>
       <li>紀錄只存在這個瀏覽器裡，不會上傳。</li>
     </ul>
-    <p>想看真的 AI 辨識，請看介紹頁的實機操作影片。</p>
+    <p>iPhone 版有接 Gemini 辨識照片，想看真的 AI 辨識請看介紹頁的實機操作影片。</p>
     <button class="btn" type="button" id="reset">重新載入</button>
   </section>
 </main>

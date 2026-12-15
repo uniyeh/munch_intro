@@ -58,12 +58,11 @@ section{padding:88px 0;border-bottom:2px dashed #D9CBB3}
 .hero{padding:56px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:48px;align-items:center}
 .hero h1{font:900 clamp(56px,9vw,104px)/1 var(--font);letter-spacing:-.02em}
-.hero h1 span{display:inline-block;animation:wiggle 3.2s ease-in-out infinite}
+.hero h1 span{display:inline-block}
 .hero .sub{font:900 clamp(22px,3vw,30px)/1.4 var(--zh);margin:18px 0 14px}
 .hero .lead{font:500 17px/1.8 var(--zh);color:var(--muted);max-width:520px}
 .hero .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px}
-@keyframes wiggle{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-6deg)}94%{transform:rotate(5deg)}}
 
 .stage{position:relative;padding:22px;overflow:hidden}
 .stage-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
@@ -251,14 +250,6 @@ code,.code{white-space:nowrap;font-family:var(--font);font-size:.92em;padding:1p
 .changes li{font:500 15px/1.7 var(--zh)}
 .changes ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
 .changes h3{font:900 20px var(--zh)}
-.thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
-.todo-shot{width:100%;aspect-ratio:390/844;border:2px dashed var(--ink);border-radius:20px;background:#FFFDF8;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font:900 15px var(--zh)}
-.todo-shot .munchi-svg{width:70%}
-.todo-shot small{font:700 12px var(--zh);color:var(--muted);padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--btn)}
-.thumbs figure{margin:0;display:flex;flex-direction:column;gap:8px;align-items:center}
-.thumbs img{border:2px solid var(--ink);border-radius:20px;width:100%;transition:transform .2s}
-.thumbs img:hover{transform:translateY(-6px)}
-.thumbs figcaption{font:700 13px var(--zh)}
 
 /* dev */
 .dev-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -274,31 +265,9 @@ code,.code{white-space:nowrap;font-family:var(--font);font-size:.92em;padding:1p
 .tree{margin:0;padding:14px 16px;border:2px solid var(--ink);border-radius:14px;background:#FFFDF8;font:500 13px/1.75 var(--font);overflow-x:auto}
 .tree .c{color:var(--muted)}
 
-/* timeline */
-.gantt{padding:22px;overflow-x:auto}
-.g-inner{min-width:760px;position:relative}
-.g-head{display:grid;grid-template-columns:220px 1fr;font:700 12px var(--font);color:var(--muted)}
-.g-days{position:relative;height:28px}
-.g-days span{position:absolute;top:4px;transform:translateX(-50%)}
-.g-row{display:grid;grid-template-columns:220px 1fr;align-items:center;min-height:44px;border-top:1px dashed #E2D5BF}
-.g-row .nm{font:700 14px var(--zh);padding-right:12px;display:flex;align-items:center;gap:8px}
-.g-row .nm i{width:12px;height:12px;border-radius:99px;border:2px solid var(--ink);flex-shrink:0}
-.g-track{position:relative;height:44px}
-.g-bar{position:absolute;top:10px;height:24px;border:2px solid var(--ink);border-radius:999px;transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.3,1.2,.5,1)}
-.gantt.in .g-bar{transform:scaleX(1)}
-.g-bar.done{background:var(--h2)}
-.g-bar.doing{overflow:hidden}
-.g-pr{position:absolute;left:0;top:0;bottom:0;background:var(--h2);border-right:2px dashed var(--ink)}
-.g-bar em{position:absolute;right:8px;top:1px;font:700 12px var(--font);font-style:normal}.g-bar.doing{background:repeating-linear-gradient(-45deg,var(--btn) 0 8px,#FFE59A 8px 16px)}.g-bar.todo{background:var(--card)}
-.g-today,.g-dead{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--ink);z-index:2;pointer-events:none}
-.g-dead{border-left:3px solid var(--u2)}
-.g-today b,.g-dead b{position:absolute;top:-30px;left:0;transform:translateX(-50%);white-space:nowrap;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;font:700 12px var(--zh);background:var(--btn)}
-.g-dead b{background:var(--u2);color:#fff;transform:translateX(-100%)}
 .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font:700 13px var(--zh)}
 .legend span{display:flex;align-items:center;gap:6px}
 .legend i{width:26px;height:14px;border:2px solid var(--ink);border-radius:99px}
-.countdown{display:flex;align-items:baseline;gap:10px;margin-bottom:18px;font:900 18px var(--zh)}
-.countdown b{font:700 48px/1 var(--font)}
 
 /* links + footer */
 .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
@@ -317,7 +286,6 @@ footer .munchi-svg{width:70px;display:block}
   .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
   .s7,.s5,.s6{grid-column:span 12}
   .tool.claude{grid-column:auto}
-  .thumbs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .compare{margin:0 auto}
   .nav .wrap{gap:10px}
 }
@@ -337,7 +305,6 @@ footer .munchi-svg{width:70px;display:block}
 @media (prefers-reduced-motion:reduce){
   *,*:before,*:after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
-  .gantt .g-bar{transform:none}
 }
 
 /* DEMO：實機操作影片 */
@@ -361,14 +328,13 @@ footer .munchi-svg{width:70px;display:block}
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Munchi 回到頂端"><span data-munchi="mini"></span>Munchi</a>
     <ul>
+      <li><a href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener">線上試玩</a></li>
       <li><a href="#demo">實機操作</a></li>
-      <li><a href="play.html">線上試玩</a></li>
       <li><a href="#features">功能</a></li>
       <li><a href="#spec">規格書</a></li>
       <li><a href="#tools">工具</a></li>
       <li><a href="#design">介面設計</a></li>
       <li><a href="#dev">程式流程</a></li>
-      <li><a href="#timeline">時程</a></li>
       <li><a href="#links">連結</a></li>
     </ul>
   </div>
@@ -392,7 +358,7 @@ footer .munchi-svg{width:70px;display:block}
       </div>
       <div class="cta">
         <a class="btn" href="#features">看看它會做什麼</a>
-        <a class="btn ghost" href="#timeline">開發進度</a>
+        <a class="btn ghost" href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener">網頁版試玩 ↗</a>
       </div>
     </div>
 
@@ -413,7 +379,7 @@ footer .munchi-svg{width:70px;display:block}
         <button class="btn green" id="feedHealthy" type="button">🥗 健康餐</button>
         <button class="btn red" id="feedJunk" type="button">🍔 垃圾食物</button>
       </div>
-      <p class="hint">點小人會跳；體型對應 App 裡的 Rive 觸發 <code>eat0</code>／<code>eat1</code>／<code>eat2</code></p>
+      <p class="hint">點小人會跳。體型對應 App 裡的 Rive 觸發 <code>eat0</code>／<code>eat1</code>／<code>eat2</code></p>
     </div>
   </div>
 </section>
@@ -422,10 +388,10 @@ footer .munchi-svg{width:70px;display:block}
 <section id="demo">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">DEMO</span>
+      <span class="num">01 · DEMO</span>
       <h2>實機操作</h2>
       <p>在 iPhone 上實際操作 2 分 38 秒：拍照記錄、AI 估算熱量、被食物砸到變胖，到修改紀錄和切換中文介面。點右邊的段落可以直接跳過去。</p>
-      <p><a class="btn green" href="play.html">在瀏覽器試玩 →</a> <span style="margin-left:10px;font-size:14px;color:var(--muted)">基於安全考量，網頁版沒有接 AI 模型，辨識結果是示範資料</span></p>
+      <p><a class="btn green" href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener">在瀏覽器試玩 ↗</a> <span style="margin-left:10px;font-size:14px;color:var(--muted)">網頁版有接 Gemini，展示期間限定開放。在電腦上會以手機比例顯示。</span></p>
     </div>
     <div class="demo">
       <div class="card vid reveal">
@@ -443,7 +409,7 @@ footer .munchi-svg{width:70px;display:block}
           <li><button class="chap" type="button" data-t="112"><span class="t">1:52</span><span>紀錄頁：熱量折線圖與健康色月曆，切換成中文</span></button></li>
           <li><button class="chap" type="button" data-t="126"><span class="t">2:06</span><span>中文介面：打字輸入食物再分析</span></button></li>
         </ol>
-        <p class="demo-note">影片為無聲錄影；AI 使用 Gemini，熱量為估算值。</p>
+        <p class="demo-note">影片為無聲錄影。AI 使用 Gemini，熱量為估算值。</p>
       </div>
     </div>
   </div>
@@ -453,7 +419,7 @@ footer .munchi-svg{width:70px;display:block}
 <section id="features">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">01 · FEATURES</span>
+      <span class="num">02 · FEATURES</span>
       <h2>功能簡介</h2>
       <p>核心只有一件事：把「記錄」變成「餵養」。每一餐的選擇，都會立刻反映在小人身上。</p>
     </div>
@@ -524,7 +490,7 @@ footer .munchi-svg{width:70px;display:block}
 <section id="spec">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">02 · SPEC</span>
+      <span class="num">03 · SPEC</span>
       <h2>規格書</h2>
       <p>一個循環、一把色尺、三種體型、一套架構。</p>
     </div>
@@ -614,7 +580,7 @@ footer .munchi-svg{width:70px;display:block}
 <section id="tools">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">03 · TOOLS</span>
+      <span class="num">04 · TOOLS</span>
       <h2>使用的工具</h2>
       <p>從點子到這個網頁，每個工具負責一件事。</p>
     </div>
@@ -670,39 +636,35 @@ footer .munchi-svg{width:70px;display:block}
 <section id="design">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">04 · DESIGN</span>
-      <h2>介面設計流程：草稿 → Claude 完稿</h2>
-      <p>先在 Figma 用色塊排出位置（配色只是用來區分元件），再交給 Claude 依角色風格、字體與健康量表色完成設計。完稿已全部完成：首頁、紀錄、詳細、設定，以及記一餐的各個彈出框。拖動中間的把手比較前後。</p>
+      <span class="num">05 · DESIGN</span>
+      <h2>介面設計流程：草稿 → 完成品</h2>
+      <p>先在 Figma 用色塊排出位置（配色只是用來區分元件），再交給 Claude 依角色風格、字體與健康量表色完成設計，最後用 Flutter 實作。右邊的完成品是 App 現在的畫面，左右拖動中間的把手比較前後。</p>
     </div>
     <div class="dflow reveal" aria-label="設計流程">
       <span class="st">想法＋參考風格</span><span class="ar">→</span>
       <span class="st">Figma 草稿</span><span class="ar">→</span>
-      <span class="st on">Claude 完稿</span><span class="ar">→</span>
-      <span class="st">Flutter 實作</span>
+      <span class="st">Claude 完稿</span><span class="ar">→</span>
+      <span class="st on">Flutter 實作</span>
     </div>
     <div class="compare-wrap reveal">
       <div>
         <div class="tabs" role="tablist" aria-label="選擇畫面">
           <button type="button" role="tab" aria-selected="true" data-screen="home">首頁</button>
           <button type="button" role="tab" aria-selected="false" data-screen="record">紀錄</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="detail">詳細</button>
+          <button type="button" role="tab" aria-selected="false" data-screen="detail">單日詳情</button>
+          <button type="button" role="tab" aria-selected="false" data-screen="choose">記一餐</button>
+          <button type="button" role="tab" aria-selected="false" data-screen="analyzing">分析中</button>
+          <button type="button" role="tab" aria-selected="false" data-screen="result">分析結果</button>
         </div>
         <div class="compare" id="compare">
           <img id="cmpBefore" src="assets/ui/sketch-home.png" alt="草稿：首頁">
-          <img id="cmpAfter" class="after" src="assets/ui/final-home.png" alt="完稿：首頁">
-          <span class="lbl l">草稿</span><span class="lbl r">完稿</span>
+          <img id="cmpAfter" class="after" src="assets/ui/app-home.png" alt="完成品：首頁">
+          <span class="lbl l">草稿</span><span class="lbl r">完成品</span>
           <div class="handle" id="cmpHandle"></div>
           <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="拖動比較草稿與完稿">
         </div>
       </div>
       <div class="changes" id="changes"></div>
-    </div>
-    <div class="thumbs reveal">
-      <figure><img src="assets/ui/final-home.png" alt="完稿：首頁" loading="lazy"><figcaption>首頁</figcaption></figure>
-      <figure><img src="assets/ui/final-record.png" alt="完稿：紀錄頁" loading="lazy"><figcaption>紀錄頁</figcaption></figure>
-      <figure><img src="assets/ui/final-detail.png" alt="完稿：詳細紀錄" loading="lazy"><figcaption>詳細紀錄（由下升起）</figcaption></figure>
-      <figure><img src="assets/ui/final-settings.png" alt="完稿：設定頁" loading="lazy"><figcaption>設定頁（Claude 問答後新增）</figcaption></figure>
-      <figure><div class="todo-shot"><span data-munchi="todo"></span><b>拍照記錄頁</b><small>設計中</small></div><figcaption>拍照記錄頁（剩這頁）</figcaption></figure>
     </div>
   </div>
 </section>
@@ -711,9 +673,9 @@ footer .munchi-svg{width:70px;display:block}
 <section id="dev">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="num">05 · DEVELOPMENT</span>
+      <span class="num">06 · DEVELOPMENT</span>
       <h2>程式設計流程</h2>
-      <p>原則：先讓最小的一條流程跑通，再加功能；每一步都要有能驗證的方法。</p>
+      <p>原則：先讓最小的一條流程跑通，再加功能，每一步都要有能驗證的方法。</p>
     </div>
     <div class="dev-grid">
       <article class="card dev reveal">
@@ -734,7 +696,7 @@ footer .munchi-svg{width:70px;display:block}
 ├─ pubspec.yaml
 └─ .gitignore     <span class="c"># 擋掉金鑰與產生檔</span></pre>
         <ol>
-          <li><b>App 與角色同一個 repo</b>：Rive 匯出的 <code>.riv</code> 直接放進 <code>assets/</code>；介紹網頁另外用 GitHub Pages 發布</li>
+          <li><b>App 與角色同一個 repo</b>：Rive 匯出的 <code>.riv</code> 直接放進 <code>assets/</code>，介紹網頁另外用 GitHub Pages 發布</li>
           <li><b>金鑰不進 Git</b>：<code>secrets.json</code> 寫進 <code>.gitignore</code>，執行時用 <code>--dart-define-from-file</code> 帶入</li>
           <li><b>小步修改</b>：Claude 改檔前先讀現況，一次只改一件事</li>
         </ol>
@@ -756,25 +718,6 @@ footer .munchi-svg{width:70px;display:block}
   </div>
 </section>
 
-<!-- TIMELINE -->
-<section id="timeline">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <span class="num">06 · TIMELINE</span>
-      <h2>時程規劃</h2>
-      <p>從 11/24 起跑，12/14 投稿截止。先跑通「拍照到記錄」，角色動畫並行製作。</p>
-    </div>
-    <div class="countdown reveal"><span>距離截止還有</span><b id="dleft">–</b><span>天</span></div>
-    <div class="card gantt reveal" id="gantt">
-      <div class="g-inner" id="gInner"></div>
-      <div class="legend">
-        <span><i style="background:var(--h2)"></i>完成</span>
-        <span><i style="background:repeating-linear-gradient(-45deg,var(--btn) 0 6px,#FFE59A 6px 12px)"></i>進行中</span>
-        <span><i style="background:#fff"></i>待辦</span>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- LINKS -->
 <section id="links" style="border-bottom:0">
@@ -784,6 +727,7 @@ footer .munchi-svg{width:70px;display:block}
       <h2>連結</h2>
     </div>
     <div class="links">
+      <a class="card lk reveal" href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener"><b>Demo 網頁版</b><span>直接在瀏覽器試玩，有接 Gemini，展示期間限定開放</span><em>munchi-demo.zkleaf.workers.dev ↗</em></a>
       <a class="card lk reveal" href="https://github.com/uniyeh/munchi_app" target="_blank" rel="noopener"><b>GitHub 程式碼</b><span>Flutter App 與 Rive 角色檔</span><em>github.com/uniyeh/munchi_app ↗</em></a>
     </div>
   </div>
@@ -877,16 +821,19 @@ footer .munchi-svg{width:70px;display:block}
 
   /* compare slider */
   const screens={
-    home:{t:'首頁',changes:['小人加上腳下陰影與對話泡泡，畫面有角色感','熱量條改成卡片：今日 / 目標 / 剩餘一次看清','熱量條顏色跟著今天吃得健不健康變','Feed 按鈕加相機圖示與厚陰影，像遊戲按鈕','上方加「連續記錄天數」，鼓勵天天記錄']},
-    record:{t:'紀錄',changes:['左上角改成小房子，回首頁更直覺','月份移到最上方，同時控制圖表與日曆','折線圖的點用健康量表上色，加上目標虛線','日曆去掉表情，改成純色圓點；沒記錄是虛線空圈','不顯示上個月的日期，月份界線清楚']},
-    detail:{t:'詳細',changes:['從下方升起的面板，往下滑關閉','左右兩側置中加上換日箭頭','食物卡片用健康色淡色底＋圓點','底部總熱量＋超過或低於目標多少','小人從卡片上方探頭']}
+    home:{t:'首頁',changes:['上方加「連續記錄天數」，鼓勵天天記錄','小人加上腳下陰影與對話泡泡，泡泡會依今天吃了多少換句話','熱量條改成卡片，今日、目標、剩餘熱量一次看清','熱量條顏色跟著今天吃得健不健康變','Feed 按鈕加相機圖示與厚陰影，像遊戲按鈕']},
+    record:{t:'紀錄',changes:['左上角改成小房子，回首頁更直覺','月份切換移到最上方，同時控制折線圖與月曆，不能切到未來的月份','折線圖的點用健康量表上色，加上目標虛線和健康到垃圾食物的色尺','月曆去掉表情，改成健康色圓點。沒記錄是虛線空圈，今天加外框','不顯示上個月的日期，月份界線清楚，點日期打開單日詳情']},
+    detail:{t:'單日詳情',changes:['從下方升起的面板，往下滑關閉','按左右箭頭或左右滑動都能換日','食物卡片用健康色淡色底加圓點，點鉛筆可以改份量、熱量和健康程度','「補記這一天」可以補上忘了記的餐','底部總熱量，加上超過或低於目標多少']},
+    choose:{t:'記一餐',changes:['小人從彈出框後面探頭','拍照和從相簿上傳兩個按鈕，主要動作用黃色','多了「打字輸入」，不方便拍照時直接描述吃了什麼','右上角 ✕ 隨時關閉']},
+    analyzing:{t:'分析中',changes:['進度條加上目前步驟和百分比，等待時知道 AI 在做什麼','可以取消分析','主模型忙線時自動改用備援模型','額度用完或被限流時，顯示專屬提示而不是一般錯誤']},
+    result:{t:'分析結果',changes:['標題顯示餐別與時間，點時間可以改成過去的日期，補記之前的餐','照片上標示「AI 找到幾樣」','每道食物顯示份量和熱量，用健康色區分，點鉛筆可修改','可以手動新增食物','底部總熱量，按「Feed!」送出，小人被食物砸、吃掉、變胖']}
   };
   const before=document.getElementById('cmpBefore'), after=document.getElementById('cmpAfter'), rng=document.getElementById('cmpRange'), handle=document.getElementById('cmpHandle'), changes=document.getElementById('changes');
   function setCmp(v){after.style.clipPath=`inset(0 0 0 ${v}%)`; handle.style.left=v+'%';}
   rng.addEventListener('input',()=>setCmp(rng.value));
   function showScreen(k){
-    const s=screens[k]; before.src=`assets/ui/sketch-${k}.png`; after.src=`assets/ui/final-${k}.png`; before.alt='草稿：'+s.t; after.alt='完稿：'+s.t;
-    changes.innerHTML=`<h3>${s.t}：完稿改了什麼</h3><ul>${s.changes.map(c=>`<li>${c}</li>`).join('')}</ul>`;
+    const s=screens[k]; before.src=`assets/ui/sketch-${k}.png`; after.src=`assets/ui/app-${k}.png`; before.alt='草稿：'+s.t; after.alt='完成品：'+s.t;
+    changes.innerHTML=`<h3>${s.t}：改了什麼</h3><ul>${s.changes.map(c=>`<li>${c}</li>`).join('')}</ul>`;
     document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.screen===k));
   }
   document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>showScreen(b.dataset.screen)));
@@ -917,53 +864,13 @@ footer .munchi-svg{width:70px;display:block}
     }
   }
 
-  /* gantt */
-  const start=new Date('2026-11-24T00:00:00+08:00'), end=new Date('2026-12-15T00:00:00+08:00'), DAY=864e5;
-  const total=(end-start)/DAY;
-  const tasks=[
-    ['構想、評估與規格書','2026-11-24','2026-11-26','done','var(--h2)'],
-    ['UI 設計','2026-11-26','2026-11-29','done','var(--h2)'],
-    ['Rive 角色與狀態機','2026-11-26','2026-11-30','done','var(--h2)'],
-    ['Flutter 骨架＋首頁','2026-11-26','2026-12-01','done','var(--h2)'],
-    ['拍照／打字 → AI → 確認頁','2026-12-02','2026-12-05','done','var(--h2)'],
-    ['紀錄頁、詳細頁、設定頁','2026-12-05','2026-12-08','done','var(--h2)'],
-    ['閃漢堡、彩虹大便動畫','2026-12-07','2026-12-10','done','var(--h2)'],
-    ['整合測試＋修 bug','2026-12-10','2026-12-12','done','var(--h2)'],
-    ['Demo 影片＋網頁更新','2026-12-12','2026-12-13','done','var(--h2)'],
-  ];
-  const pos=d=>((new Date(d+'T00:00:00+08:00')-start)/DAY)/total*100;
-  const gi=document.getElementById('gInner');
-  let ticks=''; for(let i=0;i<total;i+=3){const d=new Date(start.getTime()+i*DAY); ticks+=`<span style="left:${i/total*100}%">${d.getMonth()+1}/${d.getDate()}</span>`;}
-  let html=`<div class="g-head"><span></span><div class="g-days">${ticks}</div></div>`;
-  const todayPct=(new Date()-start)/DAY/total*100;
-  tasks.forEach(([n,a,b,st,c,pr],i)=>{
-    const l=pos(a), w=pos(b)+100/total-l;
-    let fill='';
-    if(st==='doing'){ const f=Math.max(0,Math.min(1,(todayPct-l)/w)); fill=`<span class="g-pr" style="width:${f*100}%"></span>`+(pr?`<em>${Math.round(pr*100)}%</em>`:''); }
-    html+=`<div class="g-row"><div class="nm"><i style="background:${c}"></i>${n}</div><div class="g-track"><div class="g-bar ${st}" style="left:${l}%;width:${w}%;transition-delay:${i*70}ms">${fill}</div></div></div>`;
-  });
-  html+=`<div class="g-row"><div class="nm"><i style="background:var(--u2)"></i><b>期末投稿截止</b></div><div class="g-track"></div></div>`;
-  gi.innerHTML=html;
-  const tracks=gi.querySelectorAll('.g-track');
-  const overlay=(cls,label,d)=>{const x=Math.max(0,Math.min(1,(d-start)/DAY/total)); const wrap=document.createElement('div'); wrap.style.cssText='position:absolute;top:28px;bottom:0;left:220px;right:0;pointer-events:none'; wrap.innerHTML=`<div class="${cls}" style="left:${x*100}%"><b>${label}</b></div>`; gi.appendChild(wrap);};
-  const now=new Date();
-  const dead=new Date('2026-12-14T23:59:00+08:00');
-  overlay('g-dead','12/14 截止',new Date('2026-12-14T12:00:00+08:00'));
-  if(now<end) overlay('g-today','今天',now);
-  // 以日曆天計算：截止當天顯示「今天截止」，過了顯示「已截止」
-  const ymd=d=>new Date(d.toLocaleDateString('en-CA',{timeZone:'Asia/Taipei'})+'T00:00:00+08:00');
-  const dl=Math.round((ymd(dead)-ymd(now))/DAY);
-  const cd=document.querySelector('.countdown');
-  if(dl>0) document.getElementById('dleft').textContent=dl;
-  else cd.innerHTML=`<b style="font-family:var(--zh);font-weight:900">${dl===0?'今天截止':'已截止'}</b>`;
-
   /* stats count + reveal */
   function countUp(el){const to=+el.dataset.count; let i=0; const t=setInterval(()=>{i++; el.textContent=i; if(i>=to) clearInterval(t);},180);}
   const io=new IntersectionObserver(es=>{es.forEach(e=>{ if(!e.isIntersecting) return; e.target.classList.add('in');
     e.target.querySelectorAll && e.target.querySelectorAll('[data-count]').forEach(countUp);
     if(e.target.classList.contains('term')) typeTerm();
     io.unobserve(e.target);});},{threshold:.18});
-  document.querySelectorAll('.reveal,#gantt').forEach(el=>io.observe(el));
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){ document.querySelectorAll('[data-count]').forEach(el=>el.textContent=el.dataset.count); }
 })();
 </script>

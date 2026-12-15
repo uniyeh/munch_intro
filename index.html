@@ -739,6 +739,18 @@ footer .munchi-svg{width:70px;display:block}
 </footer>
 
 <script>
+// 重新整理一律回到最上面：瀏覽器預設會記住上次捲到哪裡，網址帶 #demo 之類的錨點也會跳過去。
+(() => {
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!nav || nav.type !== 'reload') return;
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const top = () => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; };
+  top();
+  addEventListener('load', top);
+})();
+</script>
+<script>
 (function(){
   const INK='#1E1A17', BODY='#E3C46C';
   const FAT=[1,1.2,1.42];

@@ -234,13 +234,14 @@ code,.code{white-space:nowrap;font-family:var(--font);font-size:.92em;padding:1p
 .dflow .st{padding:10px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:900 15px var(--zh)}
 .dflow .st.on{background:var(--btn)}
 .dflow .ar{font-weight:700}
-.compare-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:40px;align-items:center}
+.compare-wrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px 124px;align-items:center}
 .tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .tabs button{padding:8px 16px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:700 14px var(--zh);cursor:pointer}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 .compare{position:relative;width:300px;aspect-ratio:390/844;border:3px solid var(--ink);border-radius:36px;overflow:hidden;box-shadow:0 6px 0 var(--ink);background:#fff;user-select:none}
 .compare img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .compare .after{clip-path:inset(0 0 0 50%)}
+.compare img[hidden]{display:none}
 .compare .handle{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:var(--ink);pointer-events:none}
 .compare .handle:after{content:"⇆";position:absolute;top:50%;left:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border:2px solid var(--ink);border-radius:999px;background:var(--btn);display:flex;align-items:center;justify-content:center;font:700 18px var(--font)}
 .compare .lbl{position:absolute;top:12px;padding:2px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--card);font:700 12px var(--zh);z-index:2}
@@ -357,7 +358,7 @@ footer .munchi-svg{width:70px;display:block}
         <span class="tag zh">Duolingo 式連續紀錄</span>
       </div>
       <div class="cta">
-        <a class="btn" href="#features">看看它會做什麼</a>
+        <a class="btn" href="#demo">看看它會做什麼</a>
         <a class="btn ghost" href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener">網頁版試玩 ↗</a>
       </div>
     </div>
@@ -391,7 +392,6 @@ footer .munchi-svg{width:70px;display:block}
       <span class="num">01 · DEMO</span>
       <h2>實機操作</h2>
       <p>在 iPhone 上實際操作 2 分 38 秒：拍照記錄、AI 估算熱量、被食物砸到變胖，到修改紀錄和切換中文介面。點右邊的段落可以直接跳過去。</p>
-      <p><a class="btn green" href="https://munchi-demo.zkleaf.workers.dev/" target="_blank" rel="noopener">在瀏覽器試玩 ↗</a> <span style="margin-left:10px;font-size:14px;color:var(--muted)">網頁版有接 Gemini，展示期間限定開放。在電腦上會以手機比例顯示。</span></p>
     </div>
     <div class="demo">
       <div class="card vid reveal">
@@ -558,7 +558,7 @@ footer .munchi-svg{width:70px;display:block}
               <div class="flowline"><span>拍照／打字</span>→<span>AIService</span>→<span>確認頁</span>→<span>SQLite</span>→<span>計算體型</span>→<span>觸發 Rive</span></div></div>
           </div>
           <div class="link" aria-hidden="true"></div>
-          <div class="ext">VLM API<small>唯一的外部服務：看照片、讀文字、估熱量</small><small>金鑰放 <code>secrets.json</code>，不進 Git</small><small>後台設每月花費上限</small></div>
+          <div class="ext">VLM API<small>唯一的外部服務：看照片、讀文字、估熱量</small><small>金鑰放 <code>.env</code>，不進 Git</small><small>後台設每月花費上限</small></div>
         </div>
       </div>
 
@@ -614,7 +614,7 @@ footer .munchi-svg{width:70px;display:block}
         <div class="ic" style="background:#BFE3A4"><svg viewBox="0 0 24 24" fill="none" stroke="#241F1A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/></svg></div>
         <h3>VLM API</h3>
         <p class="role">看照片、讀文字、估熱量</p>
-        <ul><li>structured output 固定格式</li><li>金鑰放 <code>secrets.json</code></li></ul>
+        <ul><li>structured output 固定格式</li><li>金鑰放 <code>.env</code></li></ul>
       </article>
       <article class="card tool reveal">
         <div class="ic" style="background:#FCDDC1"><svg viewBox="0 0 24 24" fill="none" stroke="#241F1A" stroke-width="2.2" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
@@ -646,25 +646,24 @@ footer .munchi-svg{width:70px;display:block}
       <span class="st">Claude 完稿</span><span class="ar">→</span>
       <span class="st on">Flutter 實作</span>
     </div>
-    <div class="compare-wrap reveal">
-      <div>
-        <div class="tabs" role="tablist" aria-label="選擇畫面">
-          <button type="button" role="tab" aria-selected="true" data-screen="home">首頁</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="record">紀錄</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="detail">單日詳情</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="choose">記一餐</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="analyzing">分析中</button>
-          <button type="button" role="tab" aria-selected="false" data-screen="result">分析結果</button>
-        </div>
+    <div class="reveal">
+      <div class="tabs" role="tablist" aria-label="選擇畫面">
+        <button type="button" role="tab" aria-selected="true" data-screen="home">首頁</button>
+        <button type="button" role="tab" aria-selected="false" data-screen="record">紀錄</button>
+        <button type="button" role="tab" aria-selected="false" data-screen="detail">單日詳情</button>
+        <button type="button" role="tab" aria-selected="false" data-screen="choose">記一餐</button>
+        <button type="button" role="tab" aria-selected="false" data-screen="analyzing">分析中</button>
+        <button type="button" role="tab" aria-selected="false" data-screen="result">分析結果</button>
+      </div>
+      <div class="compare-wrap">
+        <!-- 六個畫面的圖一次全部放好，切換只是顯示 / 隱藏，按下去馬上換 -->
         <div class="compare" id="compare">
-          <img id="cmpBefore" src="assets/ui/sketch-home.png" alt="草稿：首頁">
-          <img id="cmpAfter" class="after" src="assets/ui/app-home.png" alt="完成品：首頁">
           <span class="lbl l">草稿</span><span class="lbl r">完成品</span>
           <div class="handle" id="cmpHandle"></div>
-          <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="拖動比較草稿與完稿">
+          <input type="range" min="0" max="100" value="50" id="cmpRange" aria-label="拖動比較草稿與完成品">
         </div>
+        <div class="changes" id="changes"></div>
       </div>
-      <div class="changes" id="changes"></div>
     </div>
   </div>
 </section>
@@ -697,7 +696,7 @@ footer .munchi-svg{width:70px;display:block}
 └─ .gitignore     <span class="c"># 擋掉金鑰與產生檔</span></pre>
         <ol>
           <li><b>App 與角色同一個 repo</b>：Rive 匯出的 <code>.riv</code> 直接放進 <code>assets/</code>，介紹網頁另外用 GitHub Pages 發布</li>
-          <li><b>金鑰不進 Git</b>：<code>secrets.json</code> 寫進 <code>.gitignore</code>，執行時用 <code>--dart-define-from-file</code> 帶入</li>
+          <li><b>金鑰不進 Git</b>：<code>.env</code> 寫進 <code>.gitignore</code>，執行時用 <code>--dart-define-from-file</code> 帶入</li>
           <li><b>小步修改</b>：Claude 改檔前先讀現況，一次只改一件事</li>
         </ol>
       </article>
@@ -828,11 +827,18 @@ footer .munchi-svg{width:70px;display:block}
     analyzing:{t:'分析中',changes:['進度條加上目前步驟和百分比，等待時知道 AI 在做什麼','可以取消分析','主模型忙線時自動改用備援模型','額度用完或被限流時，顯示專屬提示而不是一般錯誤']},
     result:{t:'分析結果',changes:['標題顯示餐別與時間，點時間可以改成過去的日期，補記之前的餐','照片上標示「AI 找到幾樣」','每道食物顯示份量和熱量，用健康色區分，點鉛筆可修改','可以手動新增食物','底部總熱量，按「Feed!」送出，小人被食物砸、吃掉、變胖']}
   };
-  const before=document.getElementById('cmpBefore'), after=document.getElementById('cmpAfter'), rng=document.getElementById('cmpRange'), handle=document.getElementById('cmpHandle'), changes=document.getElementById('changes');
-  function setCmp(v){after.style.clipPath=`inset(0 0 0 ${v}%)`; handle.style.left=v+'%';}
+  const cmp=document.getElementById('compare'), rng=document.getElementById('cmpRange'), handle=document.getElementById('cmpHandle'), changes=document.getElementById('changes');
+  const imgs={};
+  const firstLbl=cmp.querySelector('.lbl');
+  for(const [k,s] of Object.entries(screens)){
+    const mk=(src,alt,cls)=>{const i=new Image(); i.src=src; i.alt=alt; i.decoding='sync'; if(cls) i.className=cls; i.hidden=true; cmp.insertBefore(i,firstLbl); return i;};
+    imgs[k]=[mk(`assets/ui/sketch-${k}.png`,'草稿：'+s.t), mk(`assets/ui/app-${k}.png`,'完成品：'+s.t,'after')];
+  }
+  function setCmp(v){cmp.querySelectorAll('img.after').forEach(i=>i.style.clipPath=`inset(0 0 0 ${v}%)`); handle.style.left=v+'%';}
   rng.addEventListener('input',()=>setCmp(rng.value));
   function showScreen(k){
-    const s=screens[k]; before.src=`assets/ui/sketch-${k}.png`; after.src=`assets/ui/app-${k}.png`; before.alt='草稿：'+s.t; after.alt='完成品：'+s.t;
+    const s=screens[k];
+    for(const [key,pair] of Object.entries(imgs)) pair.forEach(i=>i.hidden=key!==k);
     changes.innerHTML=`<h3>${s.t}：改了什麼</h3><ul>${s.changes.map(c=>`<li>${c}</li>`).join('')}</ul>`;
     document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.screen===k));
   }
